@@ -1,0 +1,51 @@
+@import '@fontsource/42dot-sans/latin-400.css';
+@import '@fontsource/42dot-sans/latin-500.css';
+@import '@fontsource/42dot-sans/latin-600.css';
+@import '@fontsource/dm-serif-display/latin-400.css';
+@import '@fontsource/dm-serif-display/latin-400-italic.css';
+@import '@fontsource/noto-serif-devanagari/devanagari-500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-kk-bg font-sans text-kk-strong antialiased;
+  overscroll-behavior-y: contain;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+input::placeholder {
+  color: #8a887e;
+}
+
+@layer components {
+  .kk-btn {
+    @apply flex h-[54px] items-center justify-center gap-2 rounded-[14px] bg-kk-strong text-[15px] font-semibold tracking-[-0.2px] text-kk-on disabled:opacity-60;
+  }
+  .kk-btn-outline {
+    @apply flex h-[54px] items-center justify-center gap-2 rounded-[14px] border border-kk-line2 bg-white text-[15px] font-semibold tracking-[-0.2px] text-kk-ink disabled:opacity-60;
+  }
+  .kk-card {
+    @apply rounded-2xl border border-kk-line2 bg-white shadow-card;
+  }
+  .kk-eyebrow {
+    @apply text-xs font-medium uppercase tracking-[1px] text-kk-ink2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring,
+  .animate-wave,
+  .animate-dot,
+  .animate-spin {
+    animation: none !important;
+  }
+}

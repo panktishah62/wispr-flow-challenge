@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:            # Compose reads .env automatically if it exists; every value has a default, so no .env is needed
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      STT_PRIMARY: ${STT_PRIMARY:-wispr}
+      STT_DUAL_CHECK: ${STT_DUAL_CHECK:-true}
+      LLM_ENABLED: ${LLM_ENABLED:-true}
+      TTS_SPEAKER: ${TTS_SPEAKER:-priya}
+      TTS_PACE: ${TTS_PACE:-0.9}
+      LARGE_AMOUNT_CONFIRM: ${LARGE_AMOUNT_CONFIRM:-5000}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-20}
+      SARVAM_DAILY_LIMIT: ${SARVAM_DAILY_LIMIT:-1500}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      TTS_PREWARM: ${TTS_PREWARM:-true}
+    volumes:
+      - kamai-data:/data
+    restart: unless-stopped
+volumes:
+  kamai-data:

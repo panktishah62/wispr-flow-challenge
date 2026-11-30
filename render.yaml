@@ -1,0 +1,39 @@
+# Render Blueprint: Dashboard → New → Blueprint → pick this repo.
+# Free plan: the disk is wiped on every restart/redeploy and the service sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: kamai-khata
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SARVAM_API_KEY      # paste in the dashboard when creating the Blueprint; never commit it
+        sync: false
+      - key: WISPR_API_KEY
+        sync: false
+      - key: PORT
+        value: "3000"
+      - key: DATA_DIR
+        value: /data
+      - key: STT_PRIMARY
+        value: sarvam
+      - key: STT_DUAL_CHECK
+        value: "true"
+      - key: LLM_ENABLED
+        value: "true"
+      - key: TTS_SPEAKER
+        value: priya
+      - key: TTS_PACE
+        value: "0.9"
+      - key: LARGE_AMOUNT_CONFIRM
+        value: "5000"
+      - key: RATE_LIMIT_PER_MIN    # provider calls per device per minute (per IP: 5×)
+        value: "20"
+      - key: SARVAM_DAILY_LIMIT    # Sarvam calls per day (IST); after that the app uses browser voice + rule parser
+        value: "1500"
+      - key: TRUST_PROXY           # Render sits behind one proxy; needed for per-IP limits
+        value: "1"
+      - key: TTS_PREWARM           # disk is wiped on each wake, so don't re-buy every fixed reply
+        value: "false"

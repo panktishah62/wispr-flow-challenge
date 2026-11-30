@@ -1,0 +1,21 @@
+{
+  "name": "kamai-khata",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-first money diary for auto drivers and street food vendors",
+  "workspaces": [
+    "web",
+    "server"
+  ],
+  "scripts": {
+    "build": "npm run build -w web && npm run build -w server",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "start": "node server/dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
